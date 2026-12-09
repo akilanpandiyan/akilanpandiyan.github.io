@@ -159,6 +159,24 @@ svg text{font-family:Inter,sans-serif}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer a{text-decoration:none}
 
+/* polish: active nav, timeline fill, hover lift, steady count-up digits */
+.links a{transition:color .2s,background .2s}
+.links a.active{color:var(--ink);background:rgba(78,161,255,.14)}
+.facts strong,.win strong{font-variant-numeric:tabular-nums}
+.rail::after{content:"";position:absolute;top:0;bottom:-40px;width:2px;background:var(--cyan);box-shadow:0 0 10px rgba(124,212,255,.7);transform:scaleY(0);transform-origin:top;transition:transform .9s ease}
+.job:last-child .rail::after{bottom:0}
+.job.lit .rail::after{transform:scaleY(1)}
+.rail i{z-index:1;transition:border-color .4s,box-shadow .4s}
+.job.lit .rail i{border-color:var(--cyan)}
+.card,.proj,.sk,.bring div,.cert,.side{transition:transform .25s ease,border-color .25s,box-shadow .25s}
+@media(hover:hover){
+.card:hover,.proj:hover,.sk:hover,.bring div:hover,.cert:hover,.side:hover{transform:translateY(-3px);border-color:rgba(78,161,255,.45);box-shadow:0 12px 30px -14px rgba(78,161,255,.45)}
+}
+@media(prefers-reduced-motion:reduce){
+.rail::after,.card,.proj,.sk,.bring div,.cert,.side{transition:none}
+.card:hover,.proj:hover,.sk:hover,.bring div:hover,.cert:hover,.side:hover{transform:none}
+}
+
 @media(max-width:900px){
 .top,.about,.contact{grid-template-columns:minmax(0,1fr)}
 .proj{grid-template-columns:minmax(0,1fr)}
@@ -467,6 +485,45 @@ if(!still&&words.length===2){
   wio.observe(band);
  }
 }
+const hasIO="IntersectionObserver" in window;
+
+/* count-up: impact numbers count from zero once when first seen; the real values are in the HTML */
+const countUp=el=>{
+ const orig=el.textContent,re=/\d+(\.\d+)?/g;
+ if(!re.test(orig))return;
+ const t0=performance.now(),D=1300;
+ const fr=now=>{
+  const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);
+  el.textContent=p<1?orig.replace(re,m=>(parseFloat(m)*e).toFixed((m.split(".")[1]||"").length)):orig;
+  if(p<1)requestAnimationFrame(fr);
+ };
+ requestAnimationFrame(fr);
+};
+if(!still&&hasIO){
+ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cio.unobserve(e.target);countUp(e.target)}}),{threshold:.8});
+ document.querySelectorAll(".facts strong,.win strong").forEach(el=>cio.observe(el));
+}
+
+/* active section in the menu: the section taking up the most of the screen */
+const navLinks=[...document.querySelectorAll(".links a")];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+if(hasIO&&secs.length){
+ const seen=new Map();
+ const nio=new IntersectionObserver(es=>{
+  es.forEach(e=>seen.set(e.target.id,e.isIntersecting?e.intersectionRect.height:0));
+  let best="",max=0;seen.forEach((h,id)=>{if(h>max){max=h;best=id}});
+  navLinks.forEach(a=>a.classList.toggle("active",max>0&&a.getAttribute("href")==="#"+best));
+ },{threshold:Array.from({length:21},(_,i)=>i/20)});
+ secs.forEach(s=>nio.observe(s));
+}
+
+/* timeline: each rail segment fills with light as its role scrolls into view */
+const jobsEls=document.querySelectorAll(".job");
+if(!still&&hasIO){
+ const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("lit");tio.unobserve(e.target)}}),{threshold:.35});
+ jobsEls.forEach(j=>tio.observe(j));
+}else jobsEls.forEach(j=>j.classList.add("lit"));
+
 const ro=new ResizeObserver(draw);ro.observe(box);
 }
 </script>
