@@ -163,9 +163,10 @@ footer a{text-decoration:none}
 .links a{transition:color .2s,background .2s}
 .links a.active{color:var(--ink);background:rgba(78,161,255,.14)}
 .facts strong,.win strong{font-variant-numeric:tabular-nums}
-.rail::after{content:"";position:absolute;top:0;bottom:-40px;width:2px;background:var(--cyan);box-shadow:0 0 10px rgba(124,212,255,.7);transform:scaleY(0);transform-origin:top;transition:transform .9s ease}
+.rail::after{content:"";position:absolute;top:0;bottom:-40px;width:2px;background:var(--cyan);box-shadow:0 0 10px rgba(124,212,255,.7);transform:scaleY(var(--f,0));transform-origin:top}
 .job:last-child .rail::after{bottom:0}
-.job.lit .rail::after{transform:scaleY(1)}
+.tl-io .rail::after{transition:transform 2.4s ease}
+.tl-io .job.lit .rail::after{transform:scaleY(1)}
 .rail i{z-index:1;transition:border-color .4s,box-shadow .4s}
 .job.lit .rail i{border-color:var(--cyan)}
 .card,.proj,.sk,.bring div,.cert,.side{transition:transform .25s ease,border-color .25s,box-shadow .25s}
@@ -487,11 +488,13 @@ if(!still&&words.length===2){
 }
 const hasIO="IntersectionObserver" in window;
 
-/* count-up: impact numbers count from zero once when first seen; the real values are in the HTML */
+/* count-up: impact numbers start at zero and count up once when first seen.
+   The real values are in the HTML and are restored at the end, or kept if this can't run. */
+const numRe=/\d+(\.\d+)?/g;
+const zeroed=s=>s.replace(numRe,m=>(0).toFixed((m.split(".")[1]||"").length));
 const countUp=el=>{
- const orig=el.textContent,re=/\d+(\.\d+)?/g;
- if(!re.test(orig))return;
- const t0=performance.now(),D=1300;
+ const orig=el.dataset.v||el.textContent,re=numRe;
+ const t0=performance.now(),D=1400;
  const fr=now=>{
   const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);
   el.textContent=p<1?orig.replace(re,m=>(parseFloat(m)*e).toFixed((m.split(".")[1]||"").length)):orig;
@@ -500,8 +503,10 @@ const countUp=el=>{
  requestAnimationFrame(fr);
 };
 if(!still&&hasIO){
- const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cio.unobserve(e.target);countUp(e.target)}}),{threshold:.8});
- document.querySelectorAll(".facts strong,.win strong").forEach(el=>cio.observe(el));
+ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cio.unobserve(e.target);countUp(e.target)}}),{threshold:.3});
+ document.querySelectorAll(".facts strong,.win strong").forEach(el=>{
+  el.dataset.v=el.textContent;el.textContent=zeroed(el.textContent);cio.observe(el);
+ });
 }
 
 /* active section in the menu: the section taking up the most of the screen */
@@ -517,12 +522,32 @@ if(hasIO&&secs.length){
  secs.forEach(s=>nio.observe(s));
 }
 
-/* timeline: each rail segment fills with light as its role scrolls into view */
-const jobsEls=document.querySelectorAll(".job");
-if(!still&&hasIO){
- const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("lit");tio.unobserve(e.target)}}),{threshold:.35});
- jobsEls.forEach(j=>tio.observe(j));
-}else jobsEls.forEach(j=>j.classList.add("lit"));
+/* timeline: the glowing line grows exactly with the scroll, its tip following a reading line
+   at 65% of the screen height, so it moves only as fast as the visitor scrolls. */
+const jobsEls=[...document.querySelectorAll(".job")],tlEl=document.getElementById("tl");
+const canScroll=()=>document.documentElement.scrollHeight>innerHeight+40;
+const fillTimeline=()=>{
+ const read=innerHeight*.65;
+ jobsEls.forEach(j=>{
+  const r=j.getBoundingClientRect(),f=clamp((read-r.top)/Math.max(r.height,1));
+  j.style.setProperty("--f",f.toFixed(4));j.classList.toggle("lit",f>.02);
+ });
+};
+if(still){
+ jobsEls.forEach(j=>{j.style.setProperty("--f","1");j.classList.add("lit")});
+}else{
+ let tTick=false;
+ const onTl=()=>{if(tTick||!canScroll())return;tTick=true;requestAnimationFrame(()=>{tTick=false;fillTimeline()})};
+ addEventListener("scroll",onTl,{passive:true});
+ addEventListener("resize",onTl,{passive:true});
+ if(canScroll())fillTimeline();
+ /* fallback for pages shown inside a frame that never scrolls itself: fill each role slowly as it appears */
+ if(hasIO){
+  const tio=new IntersectionObserver(es=>{if(canScroll())return;tlEl.classList.add("tl-io");
+   es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("lit")})},{threshold:.35});
+  jobsEls.forEach(j=>tio.observe(j));
+ }
+}
 
 const ro=new ResizeObserver(draw);ro.observe(box);
 }
