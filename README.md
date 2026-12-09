@@ -1,27 +1,79 @@
-# My Portfolio Website
+# Hi, I'm Akilan Pandiyan 👋
 
-Welcome to my portfolio website! This site showcases my projects and skills in SQL, Python, Tableau, PowerBI and Excel. Below, you'll find a brief overview of what you can expect to find on this site.
+**Data Engineer** · 4+ years building production data pipelines on Azure, AWS and on-prem · Cerritos, California · Open to Data Engineer roles
 
-## Projects
+[![Portfolio](https://img.shields.io/badge/Portfolio-akilanpandiyan.github.io-0a1222?style=for-the-badge&logo=googlechrome&logoColor=white)](https://akilanpandiyan.github.io/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-akilanpandiyan-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/akilanpandiyan/)
+[![Resume](https://img.shields.io/badge/Resume-PDF-4ea1ff?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://akilanpandiyan.github.io/Akilan_Pandiyan_Resume.pdf)
 
-### 1. COVID Portfolio Project
-Description: In the COVID Portfolio Project, we dive into the vast pool of global COVID-19 data using SQL Server. This endeavor aims to thoroughly analyze datasets concerning the COVID-19 pandemic, with a specific focus on unraveling trends, patterns, and impacts across different geographical areas and timeframes.
+---
 
-Link: [COVID Portfolio Project](https://github.com/AkilanP1726/PortfolioProjects/blob/main/COVID%20Portfolio%20Project%20Scripts.sql)
+## About me
 
-### 2. Cleaning Data in SQL
-Description: In the "Cleaning Data in SQL" project, we're taking messy housing data and sprucing it up in SQL Server. The idea is to get it ready for analysis by making it cleaner and more organized. We're fixing mistakes, filling in any missing info, and basically making it easier to understand and work with.
+I design, build and maintain data pipelines that move regulated healthcare and enterprise data reliably.
 
-Link: [Cleaning Data in SQL](https://github.com/AkilanP1726/PortfolioProjects/blob/main/Cleaning%20Data%20in%20SQL%20Queries.sql)
+- 🔭 **Now:** Data Engineer – QA at Infinite Computer Solutions (client: Molina Healthcare). I build Azure Data Factory pipelines from on-prem SQL Server with watermark-based incremental loads, in-pipeline data quality checks and PII masking.
+- 🏗️ **Before:**
+  - Medallion lakehouses with PySpark on Databricks and Microsoft Fabric at SCAN Health Plan
+  - Serverless AWS pipelines at CSK Foundation
+  - About 3 years of CDC, Kafka and IBM DataStage ETL on Teradata at CGI
+- 🎓 MS in Computer Science, California State University, Dominguez Hills (GPA 4.0)
+- 🤖 **On the side:** AI agents with CrewAI and LangGraph
 
-## About Me
+## Results I've delivered
 
-Hey there! I'm Akilan Pandiyan. For a while now, I've been working with data as an ETL developer. Recently, I decided to take a break and focus on growing personally, so I'm studying for a Master's in Computer Science. I already have a Bachelor's degree in Computer Science and Engineering, so I'm excited to learn even more and try new things.
+| Result | Where |
+|---|---|
+| **20–30%** ETL performance gains through query tuning, partition pruning and parallel processing | CGI |
+| **35%** fewer duplicate and null records with a Medallion model and source-to-target reconciliation | SCAN Health Plan |
+| **30%** less processing time on millions of historical records | Infinite Computer Solutions |
 
-I really enjoy working with data and turning it into useful information. I know how to use tools like SQL and Python to do that. When I'm not working with computers, I like spending time outside or trying out new tech stuff.
+## Tech stack
 
-## Contact Information
+**Languages**
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white)
+![Shell](https://img.shields.io/badge/Shell-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 
-If you have any questions, feedback, or collaboration opportunities, please don't hesitate to reach out. You can contact me via email at [email](akilanp17@gmail.com) or connect with me on [LinkedIn](https://www.linkedin.com/in/akilan-pandiyan1726).
+**Big data and lakehouse**
+![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white)
+![Apache Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
+![Delta Lake](https://img.shields.io/badge/Delta_Lake-003366?style=flat-square&logo=delta&logoColor=white)
+![Microsoft Fabric](https://img.shields.io/badge/Microsoft_Fabric-0078D4?style=flat-square&logo=microsoft&logoColor=white)
+![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?style=flat-square&logo=snowflake&logoColor=white)
 
+**Cloud**
+![Azure Data Factory](https://img.shields.io/badge/Azure_Data_Factory-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
+![Synapse](https://img.shields.io/badge/Synapse_Analytics-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS_S3_|_Glue_|_Lambda_|_Athena-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
 
+**ETL and orchestration**
+![Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
+![Airflow](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
+![IBM DataStage](https://img.shields.io/badge/IBM_DataStage-052FAD?style=flat-square&logo=ibm&logoColor=white)
+![SSIS](https://img.shields.io/badge/SSIS-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
+
+**Databases**
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
+![Oracle](https://img.shields.io/badge/Oracle-F80000?style=flat-square&logo=oracle&logoColor=white)
+![Teradata](https://img.shields.io/badge/Teradata-F37440?style=flat-square&logo=teradata&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![DB2](https://img.shields.io/badge/IBM_DB2-052FAD?style=flat-square&logo=ibm&logoColor=white)
+
+**BI and DevOps**
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
+![Tableau](https://img.shields.io/badge/Tableau-E97627?style=flat-square&logo=tableau&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+## Featured
+
+- 🌐 **[Portfolio](https://akilanpandiyan.github.io/)**: experience, project case studies with pipeline diagrams, and my resume.
+- 🤖 **[My_AIRep](https://huggingface.co/spaces/apandiyan1/My_AIRep)**: an AI agent that answers employers' questions about my skills and experience (CrewAI, Python, OpenAI).
+
+## Let's connect
+
+📫 [akilanplsql@gmail.com](mailto:akilanplsql@gmail.com) · [LinkedIn](https://www.linkedin.com/in/akilanpandiyan/) · [Portfolio](https://akilanpandiyan.github.io/)
