@@ -185,6 +185,38 @@ footer a{text-decoration:none}
 .card:hover,.proj:hover,.sk:hover,.bring div:hover,.cert:hover,.side:hover{transform:none}
 }
 
+/* AI assistant: floating button and chat panel (My_AIRep on Hugging Face) */
+.ai-btn{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;border:1px solid rgba(124,212,255,.45);background:linear-gradient(135deg,#123a6b,#0d2244);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 30px -10px rgba(78,161,255,.6);transition:transform .2s,box-shadow .2s}
+.ai-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(78,161,255,.8)}
+.ai-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.ai-btn svg{width:20px;height:20px;color:var(--cyan)}
+.ai-btn .dot{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 3px rgba(61,220,151,.2)}
+.ai-btn[aria-expanded=true]{opacity:0;pointer-events:none}
+.ai-panel{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:31;width:min(420px,calc(100vw - 40px));height:min(640px,calc(100svh - 40px));display:flex;flex-direction:column;border:1px solid rgba(124,212,255,.35);border-radius:18px;background:var(--panel);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);overflow:hidden;transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s .25s}
+.ai-panel.open{transform:none;opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
+.ai-top{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 12px 18px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.ai-top div{flex:1}
+.ai-top b{display:block;font:600 17px "Inter Tight",sans-serif}
+.ai-top span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.ai-x{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.ai-x:hover{background:rgba(255,255,255,.06)}
+.ai-x:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ai-note{padding:8px 18px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);background:rgba(124,212,255,.05)}
+.ai-body{position:relative;flex:1;background:#0b0f19}
+.ai-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:var(--muted);font-size:15px}
+.ai-wait i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(124,212,255,.2);border-top-color:var(--cyan);animation:spin 1s linear infinite}
+.ai-wait a{color:var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s}
+.ai-body iframe.ready{opacity:1}
+.side .acts{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding-bottom:84px}
+@media(max-width:600px){
+.ai-panel{right:0;bottom:0;width:100vw;height:100svh;border-radius:0;border:0}
+.ai-btn{padding:0 16px 0 14px}
+}
+@media(prefers-reduced-motion:reduce){.ai-panel,.ai-panel.open,.ai-btn{transition:none}.ai-wait i{animation:none}}
+
 @media(max-width:900px){
 .top,.about,.contact{grid-template-columns:minmax(0,1fr)}
 .proj{grid-template-columns:minmax(0,1fr)}
@@ -283,8 +315,11 @@ nav .btn{margin-left:auto}
       <h3>My_AIRep: an AI agent that answers employers' questions about me</h3>
       <p class="muted">Built with CrewAI, Python and OpenAI. Ask it about my skills and experience and it answers from my background.</p>
     </div>
-    <a class="btn" href="https://huggingface.co/spaces/apandiyan1/My_AIRep" target="_blank" rel="noopener">Try it on Hugging Face
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6m0 0H6m5 0v5"/></svg></a>
+    <div class="acts">
+      <button class="btn pri" type="button" data-ai-open>Chat with it here</button>
+      <a class="btn" href="https://huggingface.co/spaces/apandiyan1/My_AIRep" target="_blank" rel="noopener">Open on Hugging Face
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6m0 0H6m5 0v5"/></svg></a>
+    </div>
   </article>
 </div></section>
 
@@ -327,6 +362,23 @@ nav .btn{margin-left:auto}
     <a href="Akilan_Pandiyan_Resume.pdf" target="_blank" rel="noopener">Resume <span>Download PDF</span></a>
   </div>
 </div></section>
+
+<button class="ai-btn" id="aiBtn" type="button" aria-expanded="false" aria-controls="aiPanel" data-ai-open>
+  <span class="dot" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>
+  Ask my AI
+</button>
+<div class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle">
+  <div class="ai-top">
+    <div><b id="aiTitle">Ask my AI assistant</b><span>Ask about my experience, skills and projects</span></div>
+    <button class="ai-x" id="aiClose" type="button" aria-label="Close chat">×</button>
+  </div>
+  <p class="ai-note">Powered by My_AIRep, an AI agent I built. Answers can be imperfect; my resume is the final word. Contact details you share are sent to me.</p>
+  <div class="ai-body" id="aiBody">
+    <div class="ai-wait"><i aria-hidden="true"></i><span>Waking up the assistant. This can take up to a minute the first time.</span>
+      <span>Taking too long? <a href="https://huggingface.co/spaces/apandiyan1/My_AIRep" target="_blank" rel="noopener">Open it in a new tab</a></span></div>
+  </div>
+</div>
 
 <footer><div class="wrap">
   <span>© <span id="yr">2026</span> Akilan Pandiyan · Cerritos, CA</span>
@@ -574,6 +626,30 @@ if(still){
   jobsEls.forEach(j=>tio.observe(j));
  }
 }
+
+/* AI assistant: the chat app loads only when opened, so the page itself stays fast.
+   A few seconds after arrival, one tiny request starts waking the free Hugging Face app. */
+const AI_URL="https://apandiyan1-my-airep.hf.space/";
+const aiBtn=document.getElementById("aiBtn"),aiPanel=document.getElementById("aiPanel"),aiBody=document.getElementById("aiBody"),aiClose=document.getElementById("aiClose");
+let aiFrame=null,aiLast=null;
+const openAI=()=>{
+ aiLast=document.activeElement;
+ if(!aiFrame){
+  aiFrame=document.createElement("iframe");
+  aiFrame.title="My_AIRep AI assistant";aiFrame.allow="clipboard-write";aiFrame.src=AI_URL;
+  aiFrame.addEventListener("load",()=>aiFrame.classList.add("ready"));
+  aiBody.appendChild(aiFrame);
+ }
+ aiPanel.classList.add("open");aiBtn.setAttribute("aria-expanded","true");aiClose.focus();
+};
+const closeAI=()=>{
+ aiPanel.classList.remove("open");aiBtn.setAttribute("aria-expanded","false");
+ (aiLast&&aiLast!==document.body?aiLast:aiBtn).focus();
+};
+document.querySelectorAll("[data-ai-open]").forEach(b=>b.addEventListener("click",openAI));
+aiClose.addEventListener("click",closeAI);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&aiPanel.classList.contains("open"))closeAI()});
+setTimeout(()=>{try{fetch(AI_URL,{mode:"no-cors",cache:"no-store"}).catch(()=>{})}catch(e){}},4000);
 
 const ro=new ResizeObserver(draw);ro.observe(box);
 }
