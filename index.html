@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akilan Pandiyan | Data Engineer</title>
-<meta name="claude:search" content="A dark, minimal personal portfolio website for a data engineer. Visitors read an animated data pipeline diagram, a dated career timeline, project case studies with measured results and flow diagrams, a grouped skills grid, certifications and contact links. Styled like a developer portfolio with a glowing grid background and large type.">
+<meta name="claude:search" content="A dark, minimal personal portfolio website for a data engineer. Visitors read an animated data pipeline diagram, a dated career timeline, project case studies with measured results and flow diagrams, a grouped skills grid, linked certifications and contact links. Styled like a developer portfolio with a glowing grid background and large type.">
 <meta name="description" content="Akilan Pandiyan, Data Engineer with 4+ years building production data pipelines on Azure, AWS, Databricks, IBM DataStage and Teradata.">
 <link rel="canonical" href="https://akilanpandiyan.github.io/">
 <meta name="theme-color" content="#060a12">
@@ -143,10 +143,14 @@ svg text{font-family:Inter,sans-serif}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .sk{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .sk h3{font-size:18px;margin-bottom:2px}
-.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-.cert{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border:1px solid rgba(124,212,255,.25);border-radius:16px;background:rgba(124,212,255,.05)}
-.cert b{font-weight:600}
-.cert span{color:var(--muted);font-size:14px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cert{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border:1px solid rgba(124,212,255,.25);border-radius:16px;background:rgba(124,212,255,.05);text-decoration:none;color:var(--ink)}
+.cert b{font:600 19px/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.cert .iss{color:var(--cyan);font-size:14px}
+.cert .go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;color:var(--muted);font-size:14px;font-weight:600}
+.cert .go svg{width:14px;height:14px}
+.cert:hover .go{color:var(--ink)}
+.cert:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
@@ -169,6 +173,9 @@ footer a{text-decoration:none}
 .tl-io .job.lit .rail::after{transform:scaleY(1)}
 .rail i{z-index:1;transition:border-color .4s,box-shadow .4s}
 .job.lit .rail i{border-color:var(--cyan)}
+.rail i{transition:border-color .4s,box-shadow .4s,background .4s}
+.tl-live .job.now .rail i{background:var(--bg);box-shadow:none}
+.tl-live .job.cur .rail i{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 0 6px rgba(124,212,255,.2),0 0 14px rgba(124,212,255,.6)}
 .card,.proj,.sk,.bring div,.cert,.side{transition:transform .25s ease,border-color .25s,box-shadow .25s}
 @media(hover:hover){
 .card:hover,.proj:hover,.sk:hover,.bring div:hover,.cert:hover,.side:hover{transform:translateY(-3px);border-color:rgba(78,161,255,.45);box-shadow:0 12px 30px -14px rgba(78,161,255,.45)}
@@ -205,7 +212,7 @@ nav .btn{margin-left:auto}
 <nav><div class="wrap">
   <a class="logo" href="#top">akilan<b>.</b></a>
   <div class="links">
-    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
   </div>
   <a class="btn" href="Akilan_Pandiyan_Resume.pdf" target="_blank" rel="noopener">Resume
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9m0 0l-3.5-3.5M8 11l3.5-3.5M3 14h10"/></svg></a>
@@ -287,10 +294,23 @@ nav .btn{margin-left:auto}
     <p class="muted">Grouped by where they sit in a data platform.</p>
   </div>
   <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band" id="certifications"><div class="wrap">
+  <div class="head">
+    <h2>Certifications</h2>
+    <p class="muted">Verified certificates; each one opens on the issuer's site.</p>
+  </div>
   <div class="certs">
-    <div class="cert"><b>AI Engineer Agentic Track: Agent &amp; MCP</b><span>Udemy</span></div>
-    <div class="cert"><b>Google AI Essentials</b><span>Coursera</span></div>
-    <div class="cert"><b>Programming with Python Professional Certificate</b><span>OpenEDG</span></div>
+    <a class="cert" href="https://www.udemy.com/certificate/UC-5238ff1a-f4e3-4ee8-9c12-a9d2cc3ad104/" target="_blank" rel="noopener">
+      <span class="iss">Udemy</span><b>AI Engineer Agentic Track: Agent &amp; MCP</b>
+      <span class="go">View certificate <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6m0 0H6m5 0v5"/></svg></span></a>
+    <a class="cert" href="https://coursera.org/share/bdf6656aef49964a4ea71097513fe68d" target="_blank" rel="noopener">
+      <span class="iss">Coursera · Google</span><b>Google AI Essentials</b>
+      <span class="go">View certificate <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6m0 0H6m5 0v5"/></svg></span></a>
+    <a class="cert" href="https://www.linkedin.com/learning/certificates/ba7cee0fa616beabf99051d7e2f1dd039e4fe2bcf413896d7e96e5c32c232437" target="_blank" rel="noopener">
+      <span class="iss">OpenEDG Python Institute</span><b>Programming with Python Professional Certificate</b>
+      <span class="go">View certificate <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11l6-6m0 0H6m5 0v5"/></svg></span></a>
   </div>
 </div></section>
 
@@ -531,11 +551,14 @@ const fillTimeline=()=>{
  jobsEls.forEach(j=>{
   const r=j.getBoundingClientRect(),f=clamp((read-r.top)/Math.max(r.height,1));
   j.style.setProperty("--f",f.toFixed(4));j.classList.toggle("lit",f>.02);
+  /* the role being read (the reading line is inside it) gets a filled dot */
+  j.classList.toggle("cur",read>=r.top&&read<r.bottom);
  });
 };
 if(still){
  jobsEls.forEach(j=>{j.style.setProperty("--f","1");j.classList.add("lit")});
 }else{
+ tlEl.classList.add("tl-live");
  let tTick=false;
  const onTl=()=>{if(tTick||!canScroll())return;tTick=true;requestAnimationFrame(()=>{tTick=false;fillTimeline()})};
  addEventListener("scroll",onTl,{passive:true});
@@ -543,8 +566,11 @@ if(still){
  if(canScroll())fillTimeline();
  /* fallback for pages shown inside a frame that never scrolls itself: fill each role slowly as it appears */
  if(hasIO){
+  const vis=new Map();
   const tio=new IntersectionObserver(es=>{if(canScroll())return;tlEl.classList.add("tl-io");
-   es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("lit")})},{threshold:.35});
+   es.forEach(e=>{vis.set(e.target,e.isIntersecting?e.intersectionRatio:0);if(e.intersectionRatio>=.35)e.target.classList.add("lit")});
+   let best=null,max=0;vis.forEach((q,j)=>{if(q>max){max=q;best=j}});
+   jobsEls.forEach(j=>j.classList.toggle("cur",j===best&&max>=.35))},{threshold:[0,.35,.5,.7,.9,1]});
   jobsEls.forEach(j=>tio.observe(j));
  }
 }
